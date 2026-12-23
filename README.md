@@ -25,6 +25,25 @@ The script compiles the C server, creates the SQLite schema if needed, starts th
 
 For a non-default port, stop that instance with `PAISEWISE_PORT=8081 ./stop.sh`. The app uses a relative SQLite path. Run the scripts from any directory; each script changes to the project root. Server output goes to `paisewise.log` and its PID is stored in `paisewise.pid`.
 
+### Windows
+
+Run the same C server through WSL (Ubuntu) so the POSIX socket code behaves consistently with macOS. Install WSL once from an Administrator PowerShell if needed:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Restart Windows if prompted, then open Ubuntu and install the build requirements once:
+
+```bash
+sudo apt update
+sudo apt install -y clang make sqlite3 libsqlite3-dev curl lsof
+```
+
+Clone this repository in Windows or WSL. In PowerShell, run `run-windows.ps1` from the project folder; it starts Paisewise in WSL and opens the printed local URL in your browser. To stop it, run `stop-windows.ps1`. If PowerShell blocks local scripts, use `powershell -ExecutionPolicy Bypass -File .\run-windows.ps1` for that one launch.
+
+Both macOS and Windows run their own local copy. `http://localhost:8080` is reachable from the same computer while its server is running; it is not a shared public app URL.
+
 ## Compile manually
 
 ```sh
