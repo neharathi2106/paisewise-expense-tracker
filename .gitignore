@@ -1,0 +1,10 @@
+.DS_Store
+paisewise.log
+paisewise.pid
+backend/paisewise-server
+database/*.db
+database/*.db-shm
+database/*.db-wal
+work/
+outputs/*
+!outputs/Paisewise_All_Source_Code.txt
